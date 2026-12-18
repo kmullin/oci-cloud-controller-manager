@@ -139,7 +139,8 @@ func generateNsgBackendIngressRules(
 				appendRule(port.BackendPort, proto, "Adding node port ingress security rule on backend nsg(s)")
 			}
 		}
-		if !healthCheckPortFound && port.HealthCheckerPort != 0 {
+		// XXX: we only want a TCP health check here
+		if !healthCheckPortFound && port.HealthCheckerPort != 0 && strings.HasPrefix(name, "TCP") {
 			healthCheckPortFound = true
 			appendRule(
 				port.HealthCheckerPort,
